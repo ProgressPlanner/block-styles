@@ -130,10 +130,10 @@ class Admin_Page {
 					if ( $active === $block_style->id ) {
 						$input_attrs['checked'] = '';
 					}
-					echo '<input ';
+					echo '<input';
 					foreach ( $input_attrs as $key => $val ) {
 						echo ( $val !== '' )
-							? \esc_attr( \sanitize_key( $key ) ) . '="' . \esc_attr( $val ) . '"'
+							? ' ' . \sanitize_key( $key ) . '="' . \esc_attr( $val ) . '"'
 							: ' ' . \esc_attr( $key );
 					}
 

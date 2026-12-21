@@ -17,6 +17,12 @@ if ( ! wp_verify_nonce( $block_styles_nonce, 'block-styles-preview' ) ) {
 	exit;
 }
 
+// Only preview blocks the plugin registers, so only its own block templates are loaded.
+$block_styles_block_names = \Block_Styles\Base::get_instance()->get_block_names();
+if ( ! is_array( $block_styles_block_names ) || ! isset( $block_styles_block_names[ $block_styles_block ] ) ) {
+	exit;
+}
+
 $block_styles_template_html = ( new \Block_Styles\Preview( $block_styles_block, $block_styles_style ) )->get_html();
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -28,7 +34,10 @@ $block_styles_template_html = ( new \Block_Styles\Preview( $block_styles_block, 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<?php echo wp_kses_post( $block_styles_template_html ); ?>
+<?php
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup from the plugin's own templates, rendered by do_blocks().
+echo $block_styles_template_html;
+?>
 
 <?php wp_footer(); ?>
 </body>
