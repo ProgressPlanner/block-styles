@@ -45,7 +45,16 @@ class Preview {
 	 */
 	public function render() {
 		// Print the iframe.
-		echo '<iframe src="' . \get_site_url( null, "/?block-style-preview=yes&block={$this->block_name}&style={$this->style_id}" ) . '"></iframe>';
+		$preview_url = \add_query_arg(
+			array(
+				'block-style-preview' => 'yes',
+				'block'               => $this->block_name,
+				'style'               => $this->style_id,
+				'_wpnonce'            => \wp_create_nonce( 'block-styles-preview' ),
+			),
+			\get_site_url()
+		);
+		echo '<iframe src="' . \esc_url( $preview_url ) . '"></iframe>';
 	}
 
 	/**

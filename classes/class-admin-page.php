@@ -36,8 +36,8 @@ class Admin_Page {
 	 */
 	public function add_admin_menu() {
 		\add_menu_page(
-			\__( 'Block Styles', 'my-theme' ),
-			\__( 'Block Styles', 'my-theme' ),
+			\__( 'Block Styles', 'block-styles' ),
+			\__( 'Block Styles', 'block-styles' ),
 			'manage_options',
 			'block-styles',
 			[ $this, 'render_admin_page' ],
@@ -130,11 +130,11 @@ class Admin_Page {
 					if ( $active === $block_style->id ) {
 						$input_attrs['checked'] = '';
 					}
-					echo '<input ';
+					echo '<input';
 					foreach ( $input_attrs as $key => $val ) {
 						echo ( $val !== '' )
-							? \sanitize_key( $key ) . '="' . \esc_attr( $val ) . '"'
-							: " $key";
+							? ' ' . \sanitize_key( $key ) . '="' . \esc_attr( $val ) . '"'
+							: ' ' . \esc_attr( $key );
 					}
 
 					echo ' />';
