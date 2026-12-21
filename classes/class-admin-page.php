@@ -118,7 +118,7 @@ class Admin_Page {
 		$value = \get_option( 'block_styles_presets', [] );
 		$block_names = Base::get_instance()->get_block_names();
 		foreach ( Styles_Collection::get_instance()->get_styles() as $block_name => $block_styles ) {
-			$active = $value[ $block_name ];
+			$active = ( is_array( $value ) && isset( $value[ $block_name ] ) ) ? $value[ $block_name ] : '';
 			echo '<p>' . \esc_html( $block_names[ $block_name ] ) . '</p>';
 			foreach ( $block_styles as $block_style ) {
 				echo '<label>';
